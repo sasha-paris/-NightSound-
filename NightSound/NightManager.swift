@@ -242,7 +242,7 @@ final class NightPlayer: NSObject, ObservableObject {
             position = 0
         } catch {
             player = nil
-            error = "Аудиофайл недоступен."
+            self.error = "Аудиофайл недоступен."
         }
     }
     func play(from: Double? = nil, to: Double? = nil) {

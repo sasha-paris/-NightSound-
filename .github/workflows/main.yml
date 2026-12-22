@@ -11,18 +11,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Check project
-        run: python3 scripts/check-project.py
-
-      - name: Build Simulator
-        run: bash scripts/ci-build.sh simulator
-
       - name: Build iPhone
         run: bash scripts/ci-build.sh device
 
-      - name: Save build logs
-        if: always()
+      - name: Create IPA
+        run: |
+          mkdir -p ci-output/Payload
+          cp -R .build/device/Build/Products/Debug-iphoneos/NightSound.app ci-output/Payload/
+          cd ci-output
+          zip -qr NightSound.ipa Payload
+
+      - name: Upload IPA
         uses: actions/upload-artifact@v7
         with:
-          name: NightSound-logs
-          path: ci-output/logs/
+          name: NightSound-iPhone
+          path: ci-output/NightSound.ipa

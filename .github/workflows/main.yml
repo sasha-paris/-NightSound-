@@ -1,0 +1,28 @@
+name: NightSound iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check project
+        run: python3 scripts/check-project.py
+
+      - name: Build Simulator
+        run: bash scripts/ci-build.sh simulator
+
+      - name: Build iPhone
+        run: bash scripts/ci-build.sh device
+
+      - name: Save build logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: NightSound-logs
+          path: ci-output/logs/
